@@ -1,12 +1,17 @@
 class Solution {
     public int missingNumber(int[] nums) {
-        int sum = 0 , total = 0 ;
+        int miss = -1 ;
         for ( int i = 0 ; i <= nums.length ; i++ ){
-            total += i ;
+            boolean found = false ;
+            for ( int j = 0 ; j < nums.length ; j++ ){
+                if ( i == nums[j] ){
+                    found = true ;
+                }
+            }
+            if ( !found ){
+                miss = i ;
+            }
         }
-        for ( int i = 0 ; i < nums.length ; i++ ){
-            sum += nums[i] ;
-        }
-        return total - sum ;
+        return miss ;
     }
 }
